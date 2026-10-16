@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15352d">
+    <title>Staff access | Cadaratan National High School</title>
+    <link rel="icon" type="image/jpeg" href="cnhs-logo.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand brand-link" href="index.html">
+                <img src="cnhs-logo.jpg" alt="Cadaratan National High School seal">
+                <div>
+                    <h1>Cadaratan National High School</h1>
+                    <p>Authorized staff portal</p>
+                </div>
+            </a>
+            <div class="admin-header-actions">
+                <a class="staff-link" href="index.html">Attendance kiosk</a>
+                <span class="role-badge" id="staff-role" hidden></span>
+                <button class="button button-secondary logout-button" id="logout-button" type="button" hidden>Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell admin-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Restricted access</p>
+                <h2>Student records</h2>
+                <p class="date-line">Manage student and guardian information</p>
+            </div>
+        </div>
+
+        <section class="panel auth-panel" id="login-view" aria-labelledby="login-title">
+            <p class="eyebrow">Staff sign-in</p>
+            <h3 id="login-title">Authorized personnel only</h3>
+            <form class="login-form" id="login-form">
+                <div class="field">
+                    <label for="staff-role-select">Authorized role</label>
+                    <select id="staff-role-select" name="role" required>
+                        <option value="admin">Administrator</option>
+                        <option value="principal">Principal</option>
+                        <option value="staff">Authorized Staff</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="admin-password">Staff password</label>
+                    <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="button" id="login-button" type="submit">Sign in</button>
+            </form>
+            <p class="message" id="login-message" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <div id="admin-workspace" hidden>
+            <section class="panel student-form-panel" aria-labelledby="student-form-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Student records</p>
+                        <h3 id="student-form-title">Register a student</h3>
+                    </div>
+                </div>
+                <form id="student-form">
+                    <div class="student-form-grid">
+                        <div class="field">
+                            <label for="student-code">Student ID / QR value</label>
+                            <input id="student-code" name="student_code" type="text" maxlength="64" autocomplete="off" required>
+                        </div>
+                        <div class="field">
+                            <label for="student-name">Student full name</label>
+                            <input id="student-name" name="full_name" type="text" maxlength="150" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="grade-level">Grade level</label>
+                            <input id="grade-level" name="grade_level" type="text" maxlength="30" placeholder="e.g. Grade 7" required>
+                        </div>
+                        <div class="field">
+                            <label for="section">Section</label>
+                            <input id="section" name="section" type="text" maxlength="80" required>
+                        </div>
+                        <div class="field">
+                            <label for="guardian-name">Guardian full name</label>
+                            <input id="guardian-name" name="guardian_name" type="text" maxlength="150" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="guardian-phone">Guardian mobile number</label>
+                            <input id="guardian-phone" name="guardian_phone" type="tel" maxlength="20" pattern="\+?[0-9]{10,15}" autocomplete="tel" placeholder="09XXXXXXXXX or +639XXXXXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p>Student records and guardian numbers are visible only to signed-in staff.</p>
+                        <div class="form-buttons">
+                            <button class="button button-secondary" id="cancel-student-edit" type="button" hidden>Cancel edit</button>
+                            <button class="button" id="student-submit" type="submit">Add student</button>
+                        </div>
+                    </div>
+                </form>
+                <p class="message" id="student-message" role="status" aria-live="polite" hidden></p>
+            </section>
+
+            <section class="panel directory-panel" aria-labelledby="directory-title">
+                <div class="directory-heading">
+                    <div>
+                        <p class="eyebrow">Records</p>
+                        <h3 id="directory-title">Student directory</h3>
+                    </div>
+                    <div class="directory-tools">
+                        <span class="directory-count" id="directory-count">Loading</span>
+                        <div class="field search-field">
+                            <label for="student-search">Search students</label>
+                            <input id="student-search" type="search" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Student ID</th>
+                                <th scope="col">Student</th>
+                                <th scope="col">Grade / section</th>
+                                <th scope="col">Guardian</th>
+                                <th scope="col">Mobile</th>
+                                <th scope="col">Manage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-rows">
+                            <tr><td class="empty-row" colspan="6">Sign in to view records.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <span>Cadaratan National High School Student Attendance System</span>
+            <span>Student records are restricted to authorized staff.</span>
+        </footer>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>

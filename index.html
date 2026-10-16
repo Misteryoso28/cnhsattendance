@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="theme-color" content="#15352d">
+    <title>Cadaratan National High School | Attendance</title>
+    <link rel="icon" type="image/jpeg" href="cnhs-logo.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="cnhs-logo.jpg" alt="Cadaratan National High School seal">
+                <div>
+                    <h1>Cadaratan National High School</h1>
+                    <p>Student Attendance System</p>
+                </div>
+            </div>
+            <a class="staff-link" href="admin.html">Staff sign in</a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">School operations</p>
+                <h2>Daily attendance</h2>
+                <p class="date-line" id="current-date"></p>
+            </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Today's attendance overview">
+            <div class="stat">
+                <span class="stat-label">Active students</span>
+                <strong id="stat-students">--</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Present today</span>
+                <strong id="stat-present">--</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Timed out today</span>
+                <strong id="stat-complete">--</strong>
+            </div>
+        </section>
+
+        <div class="attendance-grid">
+                <section class="panel camera-panel" aria-labelledby="camera-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Entry point</p>
+                            <h3 id="camera-title">QR attendance</h3>
+                        </div>
+                    </div>
+                    <div class="camera-frame">
+                        <video id="video" autoplay playsinline muted aria-label="QR code camera"></video>
+                        <div class="camera-placeholder" id="camera-placeholder">Camera is off</div>
+                    </div>
+                    <div class="camera-controls">
+                        <p id="camera-status" role="status">Camera is off.</p>
+                        <button class="button" type="button" id="camera-toggle">Start camera</button>
+                    </div>
+                </section>
+
+                <section class="panel manual-panel" aria-labelledby="manual-title">
+                    <p class="eyebrow">Manual attendance</p>
+                    <h3 class="panel-heading" id="manual-title">Enter student ID</h3>
+                    <div class="clock-block">
+                        <span>Philippine Standard Time</span>
+                        <strong id="current-time">--:--:--</strong>
+                    </div>
+                    <form class="manual-form" id="attendance-form">
+                        <div class="field">
+                            <label for="attendance-code">Student ID / QR value</label>
+                            <input id="attendance-code" name="student_code" type="text" maxlength="64" autocomplete="off" required>
+                        </div>
+                        <button class="button" type="submit">Record attendance</button>
+                    </form>
+                    <p class="message" id="attendance-message" role="status" aria-live="polite" hidden></p>
+                </section>
+        </div>
+        <p class="attendance-caption">Guardian notifications are recorded with each attendance event.</p>
+
+        <footer class="site-footer">
+            <span>Cadaratan National High School Student Attendance System</span>
+            <span>Automated SMS Notification. Please do not reply.</span>
+        </footer>
+    </main>
+
+    <script src="jsQR.js"></script>
+    <script src="scanner.js"></script>
+</body>
+</html>
